@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jubilant-priya-92726996dd-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: jubilant-priya-92726996dd
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

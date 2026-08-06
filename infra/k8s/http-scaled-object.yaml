@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jubilant-priya-92726996dd-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-f20c43-coll-e81e8e2968f940b8b8aa727c9b2512be/ # e.g. /infallible-naveen-... jubilant-priya-92726996dd/
+  scaleTargetRef:
+    name: jubilant-priya-92726996dd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jubilant-priya-92726996dd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
